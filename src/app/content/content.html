@@ -1,0 +1,62 @@
+<main class="main">
+  <div class="content">
+    <h3>Registration Form</h3>
+    <!--
+
+
+      <div>
+        <label for="firstName">First Name:</label>
+        <input id="firstName" type="text" formControlName="firstName">
+        <div *ngIf="myForm.get('firstName')?.invalid && myForm.get('firstName')?.touched">
+          First name is required.
+        </div>
+      </div>
+
+
+      <div>
+        <label for="lastName">Last Name:</label>
+        <input id="lastName" type="text" formControlName="lastName">
+        <div *ngIf="myForm.get('lastName')?.invalid && myForm.get('lastName')?.touched">
+          Last name is required.
+        </div>
+      </div>
+
+      <div>
+        <label for="email">Email:</label>
+        <input id="email" type="email" formControlName="email">
+        <div *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched">
+          <span *ngIf="myForm.get('email')?.errors?.['required']">Email is required.</span>
+          <span *ngIf="myForm.get('email')?.errors?.['email']">Please enter a valid email address.</span>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="!myForm.valid">Submit</button>
+    </form>
+
+    <div *ngIf="submittedDetails">
+      <h3>Submitted Details</h3>
+      <p><strong>First Name:</strong> {{ submittedDetails.firstName }}</p>
+      <p><strong>Last Name:</strong> {{ submittedDetails.lastName }}</p>
+      <p><strong>Email:</strong> {{ submittedDetails.email }}</p>
+    </div>
+    --> 
+    <label for="name">Name: </label>
+    <input id="name" type="text" [formControl]="name" />
+
+    <label for="surname">Surname: </label>
+    <input id="surname" type="text" [formControl]="surname" />
+
+    <p>Name Value: {{ name.value }}</p>
+    <p>Surname Value: {{ surname.value }}</p>
+
+    <p>------------------------------------------</p>
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <label for="first-name">First Name: </label>
+        <input id="first-name" type="text" formControlName="firstName" />
+        <label for="last-name">Last Name: </label>
+        <input id="last-name" type="text" formControlName="lastName" />
+    </form>
+    <p>Complete the form to enable button.</p>
+        <button type="submit" [disabled]="!profileForm.valid">Submit</button>
+  </div>
+</main>
